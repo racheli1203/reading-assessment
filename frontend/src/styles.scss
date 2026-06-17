@@ -1,0 +1,129 @@
+// 1. @use must come first
+@use '@angular/material' as mat;
+
+// 2. Bootstrap RTL variable (before @import)
+$enable-rtl: true;
+
+// 3. Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// 4. Angular Material custom theme
+$primary: mat.m2-define-palette(mat.$m2-indigo-palette, 700, 400, 900);
+$accent:  mat.m2-define-palette(mat.$m2-amber-palette, 600);
+$warn:    mat.m2-define-palette(mat.$m2-red-palette);
+
+$theme: mat.m2-define-light-theme((
+  color: (primary: $primary, accent: $accent, warn: $warn),
+  typography: mat.m2-define-typography-config(
+    $font-family: 'Rubik, Arial, sans-serif',
+  ),
+  density: 0,
+));
+
+@include mat.all-component-themes($theme);
+
+// 5. Global RTL
+html, body {
+  direction: rtl;
+  font-family: 'Rubik', Arial, sans-serif;
+  background-color: #F7F9FC;
+  height: 100%;
+  margin: 0;
+  color: #2C3E50;
+}
+
+// CSS Variables
+:root {
+  --color-primary:    #3949AB;
+  --color-accent:     #FFB300;
+  --color-background: #F7F9FC;
+  --color-surface:    #FFFFFF;
+  --color-text:       #2C3E50;
+  --color-text-light: #6B7A8D;
+  --color-border:     #DEE2E6;
+  --shadow-sm:        0 2px 4px rgba(0,0,0,0.08);
+  --shadow-md:        0 4px 12px rgba(0,0,0,0.12);
+  --radius:           12px;
+}
+
+.mat-mdc-card {
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.page-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--color-text-light);
+
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    opacity: 0.3;
+  }
+
+  h3 { margin: 16px 0 8px; font-size: 18px; }
+  p { margin: 0 0 16px; font-size: 14px; }
+}
+
+.stat-card {
+  text-align: center;
+  padding: 24px !important;
+
+  .stat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+  }
+
+  .stat-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--color-text-light);
+    margin-top: 4px;
+  }
+}
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.form-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+
+@media print {
+  .sidenav, .navbar, mat-sidenav { display: none !important; }
+  body { background: white; }
+}
