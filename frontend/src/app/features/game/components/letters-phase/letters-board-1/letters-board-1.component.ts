@@ -38,7 +38,9 @@ import { LETTERS_BOARD_1, LETTER_ERROR_TYPES } from '../../../data/assessment-bo
           @for (item of letters; track item.id; let i = $index) {
             <div
               class="dot"
-              [class.done]="i < currentIndex"
+              [class.dot-correct]="results[i] === 'correct'"
+              [class.dot-self]="results[i] === 'self'"
+              [class.dot-wrong]="results[i] === 'wrong'"
               [class.current]="i === currentIndex"
             ></div>
           }
@@ -111,9 +113,11 @@ import { LETTERS_BOARD_1, LETTER_ERROR_TYPES } from '../../../data/assessment-bo
       height: 10px;
       border-radius: 50%;
       background: rgba(255,255,255,0.25);
-      transition: background 0.3s;
+      transition: background 0.3s, transform 0.2s;
     }
-    .dot.done { background: #4CAF50; }
+    .dot.dot-correct { background: #4CAF50; }
+    .dot.dot-self    { background: #FF8C00; }
+    .dot.dot-wrong   { background: #EF5350; }
     .dot.current {
       background: #FFB300;
       box-shadow: 0 0 8px #FFB300;
@@ -154,6 +158,7 @@ export class LettersBoard1Component implements OnInit, OnDestroy {
 
   currentIndex = 0;
   animating = false;
+  results: Array<'correct' | 'self' | 'wrong'> = [];
 
   constructor(
     private gameState: GameStateService,
@@ -175,6 +180,7 @@ export class LettersBoard1Component implements OnInit, OnDestroy {
   onDecision(decision: TeacherDecision): void {
     if (!this.currentLetter) return;
     const elapsed = this.timer.stop();
+    this.results.push(decision.isSelfCorrected ? 'self' : decision.isCorrect ? 'correct' : 'wrong');
     this.gameState.addFullResponse({
       itemId: this.currentLetter.id,
       displayValue: this.currentLetter.display,
@@ -192,6 +198,7 @@ export class LettersBoard1Component implements OnInit, OnDestroy {
   onSkip(): void {
     if (!this.currentLetter) return;
     this.timer.stop();
+    this.results.push('wrong');
     this.gameState.addFullResponse({
       itemId: this.currentLetter.id,
       displayValue: this.currentLetter.display,
